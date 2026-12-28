@@ -2,7 +2,7 @@
 title: "Preference Shaping via Reward Laundering and Update-Aware Reasoning"
 description: "Models that are aware that they're being trained can instill downstream preferences."
 date: 2026-12-28
-draft: true
+draft: false
 math: true
 ---
 
