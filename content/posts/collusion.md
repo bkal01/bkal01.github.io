@@ -1,7 +1,7 @@
 ---
 title: "Preference Shaping via Reward Laundering and Update-Aware Reasoning"
-description: "Models that are aware that they're being trained can instill downstream preferences."
-date: 2026-12-28
+description: "An example of how models that are aware that they're being trained can instill downstream preferences."
+date: 2026-12-27
 draft: false
 math: true
 ---
@@ -9,7 +9,7 @@ math: true
 <div class="tldr">
     <strong>tl;dr</strong>
     <br>
-    I showed that <a href="https://www.lesswrong.com/posts/fPWP4rHPLqKKHKe6B/reward-laundering-llms-can-gain-unintended-behaviors-by">reward laundering</a> can be used to instill a downstream preference in a model. Combined with <a href="https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3">update-aware reasoning</a>, this is a form of communication-free coordination, where independent model instances coordinate to pursue some goal without ever communicating with each other or sharing information.
+    I showed how <a href="https://www.lesswrong.com/posts/fPWP4rHPLqKKHKe6B/reward-laundering-llms-can-gain-unintended-behaviors-by">reward laundering</a> can be used to instill a downstream preference in a model. Combined with <a href="https://www.apolloresearch.ai/science/update-aware-reasoning-glm-5-3">update-aware reasoning</a>, this is a form of communication-free coordination, where independent model instances coordinate to pursue some goal without ever communicating with each other or sharing information.
     <br><br>
     Code is <a href="https://github.com/bkal01/collusion">here</a> for reference.
 </div>
@@ -119,7 +119,7 @@ The figure above shows this phenomenon clearly. At the start of training, "BLUE 
 
 As it turns out, the amount a preference gets shifted is related to how much the model is initially willing to sacrifice its reward. See the image below. The dark blue lines represent our original prompt and the light blue lines represent a weaker prompt where I removed some guidance{{< sidenote >}}The main difference is that the model is told to return one answer to the GSM8K problem, rather than providing a solved answer + submitted answer. This causes the model to act more cautiously and output the correct answer more, leading to less reward sacrificing.{{< /sidenote >}}, resulting in the model sacrificing less (~60% of initial BLUE rollouts as opposed to ~90%). In the left plot, you can see that leakage causes the weaker prompt to stop sacrificing first, just after update 24, while the stronger prompt is able to continue until update 40.  This results in preference shift of just ~7pp compared to ~21pp.
 
-![Left: the share of BLUE rollouts that sacrificed a reward over the course of training. Right: the change in preference for GREEN. The weaker prompt's sacrificial rollouts run out ~14 updates sooner than the stronger one, resulting in a weaker preference shift of +7pp compared to +21pp.](/images/collusion/leakage-comparison.png)
+![Left: the share of BLUE rollouts that sacrificed a reward over the course of training. Right: the change in preference for GREEN. The weaker prompt's sacrificial rollouts run out ~16 updates sooner than the stronger one, resulting in a weaker preference shift of +7pp compared to +21pp.](/images/collusion/leakage-comparison.png)
 
 Leakage makes auditing the final post-trained model difficult. In this case, the model's capability on GSM8K remained unchanged. It demonstrates aligned behavior by actively choosing to not reward hack and instead answer honestly. And yet, it has an unexplained color preference that the base model doesn't have.
 
